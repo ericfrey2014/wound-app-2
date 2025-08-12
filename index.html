@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Digital Wound Tracker (v5)</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f172a">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><h1>Digital Wound Tracker</h1><nav><button id="btnInstall">➕ Install</button><button id="btnExport">🖨️ Export</button></nav></header>
+<main>
+<section class="card"><h2>Capture</h2><div class="controls">
+<button id="startCam">📷 Camera</button>
+<label class="fileLabel">📁 Upload<input type="file" id="fileInput" accept="image/*"></label>
+<button id="snap" disabled>📸 Snap</button>
+<button id="autoBtn" disabled>✨ Auto Outline</button>
+<label class="rangeLabel">Tol <input id="tol" type="range" min="5" max="80" value="25"></label>
+</div>
+<div class="canvasWrap fullscreen"><canvas id="canvas"></canvas></div>
+<p class="hint">Pinch to zoom (2 fingers), drag with two fingers to pan. Single-finger edits when not panning.</p>
+</section>
+<section class="card"><h2>Segmentation</h2><div class="controls">
+<button id="lasso">🔺 Lasso</button><button id="editPoly">✋ Edit vertices</button><button id="panMode">🖐️ Pan</button>
+<button id="fgBrush">🟢 FG Brush</button><button id="bgBrush">🔴 BG Brush</button><button id="refine">🧠 Refine</button>
+<button id="clearLasso">🧹 Clear</button><button id="finishLasso">✅ Close</button></div>
+<p class="hint">Mark FG/BG with brushes → Refine → Drag vertices to perfect.</p>
+<div class="metrics"><div>Area: <span id="areaOut">—</span></div><div>Length (OBB): <span id="lengthOut">—</span></div><div>Width (OBB): <span id="widthOut">—</span></div><div>Pixels in polygon: <span id="pixOut">—</span></div></div>
+</section>
+<section class="card"><h2>Notes</h2><div class="grid">
+<label>Depth (mm) <input id="depthMm" type="number" step="0.1"></label>
+<label>Undermining/Tunneling <input id="undermine" placeholder="e.g., 3 o'clock 10 mm"></label>
+<label>Exudate <select id="exudate"><option value=''>Select</option><option>None</option><option>Scant</option><option>Mild</option><option>Moderate</option><option>Heavy</option></select></label>
+<label>Periwound <input id="periwound" placeholder="e.g., maceration, erythema"></label>
+<label>Pain (0–10) <input id="pain" type="number" min="0" max="10" step="1"></label>
+<label>Wound Description <textarea id="woundDesc" rows="5" placeholder="Detailed wound description..."></textarea></label>
+<label>Dressing/Plan <textarea id="plan" rows="3" placeholder="e.g., Iodosorb + foam; offload with DH shoe."></textarea></label>
+</div></section></main>
+<footer><small>Zoom/Pan • FG/BG Brushes • Smart Refine • OBB measurements • Offline-capable</small></footer>
+<script src="app.js"></script></body></html>
